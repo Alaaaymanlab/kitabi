@@ -1,0 +1,10 @@
+{
+  "name": "kitabi",
+  "version": "1.0.0",
+  "description": "Kitabi online bookstore - web app and SQLite backend",
+  "private": true,
+  "scripts": {
+    "start": "node --no-warnings server/server.js"
+  },
+  "engines": { "node": ">=22.13" }
+}

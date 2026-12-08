@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitabi — automated tests</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="wrap" style="padding:20px 16px">
+    <h1>Kitabi — automated tests</h1>
+    <p class="muted">Business rules tested with MemoryDataSource, TestClock and MockPaymentGateway — no browser storage, database or real gateway needed (NFR-TE-01, AS-19..21). <a href="index.html">← Back to the store</a></p>
+    <div id="summary" class="card"></div>
+    <div class="table-wrap"><table><thead><tr><th>Requirement</th><th>Test</th><th>Result</th><th>Time</th></tr></thead><tbody id="results"></tbody></table></div>
+  </main>
+  <script src="js/shared/logic/core.js"></script>
+  <script src="js/shared/data/datasource.js"></script>
+  <script src="js/shared/data/base-repository.js"></script>
+  <script src="js/shared/data/shared-repositories.js"></script>
+  <script src="js/shared/logic/shared-services.js"></script>
+  <script src="js/shared/ui/ui-kit.js"></script>
+  <script src="js/shared/ui/i18n.js"></script>
+  <script src="js/shared/data/seed-books.js"></script>
+  <script src="js/shared/data/seed.js"></script>
+  <script src="js/modules/account/data/account.data.js"></script>
+  <script src="js/modules/catalog/data/catalog.data.js"></script>
+  <script src="js/modules/inventory/data/inventory.data.js"></script>
+  <script src="js/modules/review/data/review.data.js"></script>
+  <script src="js/modules/coupon/data/coupon.data.js"></script>
+  <script src="js/modules/payment/data/payment.data.js"></script>
+  <script src="js/modules/notification/data/notification.data.js"></script>
+  <script src="js/modules/order/data/order.data.js"></script>
+  <script src="js/modules/used-books/data/used-books.data.js"></script>
+  <script src="js/modules/rental/data/rental.data.js"></script>
+  <script src="js/modules/wishlist/data/wishlist.data.js"></script>
+  <script src="js/modules/cart-checkout/data/cart-checkout.data.js"></script>
+  <script src="js/modules/payment/external/payment-gateway.js"></script>
+  <script src="js/modules/account/logic/account.logic.js"></script>
+  <script src="js/modules/catalog/logic/catalog.logic.js"></script>
+  <script src="js/modules/inventory/logic/inventory.logic.js"></script>
+  <script src="js/modules/review/logic/review.logic.js"></script>
+  <script src="js/modules/coupon/logic/coupon.logic.js"></script>
+  <script src="js/modules/payment/logic/payment.logic.js"></script>
+  <script src="js/modules/notification/logic/notification.logic.js"></script>
+  <script src="js/modules/order/logic/order.logic.js"></script>
+  <script src="js/modules/used-books/logic/used-books.logic.js"></script>
+  <script src="js/modules/rental/logic/rental.logic.js"></script>
+  <script src="js/modules/wishlist/logic/wishlist.logic.js"></script>
+  <script src="js/modules/cart-checkout/logic/cart-checkout.logic.js"></script>
+  <script src="js/modules/admin/logic/admin.logic.js"></script>
+  <script src="js/app.js"></script>
+  <script src="tests/tests.js"></script>
+  <script>
+    const body = document.getElementById('results');
+    const res = KT.run(r => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>' + r.id + '</strong></td><td></td><td>' + (r.ok ? '<span class="badge green">PASS</span>' : '<span class="badge red">FAIL</span>') + ' <span class="small"></span></td><td>' + r.ms + ' ms</td>';
+      tr.children[1].textContent = r.name; tr.children[2].querySelector('.small').textContent = r.msg || '';
+      body.appendChild(tr);
+    });
+    document.getElementById('summary').innerHTML = '<h2>' + res.pass + ' / ' + res.total + ' tests passed</h2>';
+    window.TEST_RESULT = res;
+  </script>
+</body>
+</html>

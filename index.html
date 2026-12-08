@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitabi — Online Bookstore</title>
+  <meta name="description" content="Kitabi: buy, rent and sell books online.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <main id="main" class="wrap" tabindex="-1"></main>
+  </div>
+  <noscript>Kitabi needs JavaScript to run.</noscript>
+
+  <!-- SharedModule + every module's Data and Logic layers -->
+  <script src="js/shared/logic/core.js"></script>
+  <script src="js/shared/data/datasource.js"></script>
+  <script src="js/shared/data/base-repository.js"></script>
+  <script src="js/shared/data/shared-repositories.js"></script>
+  <script src="js/shared/logic/shared-services.js"></script>
+  <script src="js/shared/ui/ui-kit.js"></script>
+  <script src="js/shared/ui/i18n.js"></script>
+  <script src="js/shared/data/seed-books.js"></script>
+  <script src="js/shared/data/seed.js"></script>
+  <script src="js/modules/account/data/account.data.js"></script>
+  <script src="js/modules/catalog/data/catalog.data.js"></script>
+  <script src="js/modules/inventory/data/inventory.data.js"></script>
+  <script src="js/modules/review/data/review.data.js"></script>
+  <script src="js/modules/coupon/data/coupon.data.js"></script>
+  <script src="js/modules/payment/data/payment.data.js"></script>
+  <script src="js/modules/notification/data/notification.data.js"></script>
+  <script src="js/modules/order/data/order.data.js"></script>
+  <script src="js/modules/used-books/data/used-books.data.js"></script>
+  <script src="js/modules/rental/data/rental.data.js"></script>
+  <script src="js/modules/wishlist/data/wishlist.data.js"></script>
+  <script src="js/modules/cart-checkout/data/cart-checkout.data.js"></script>
+  <script src="js/modules/payment/external/payment-gateway.js"></script>
+  <script src="js/modules/account/logic/account.logic.js"></script>
+  <script src="js/modules/catalog/logic/catalog.logic.js"></script>
+  <script src="js/modules/inventory/logic/inventory.logic.js"></script>
+  <script src="js/modules/review/logic/review.logic.js"></script>
+  <script src="js/modules/coupon/logic/coupon.logic.js"></script>
+  <script src="js/modules/payment/logic/payment.logic.js"></script>
+  <script src="js/modules/notification/logic/notification.logic.js"></script>
+  <script src="js/modules/order/logic/order.logic.js"></script>
+  <script src="js/modules/used-books/logic/used-books.logic.js"></script>
+  <script src="js/modules/rental/logic/rental.logic.js"></script>
+  <script src="js/modules/wishlist/logic/wishlist.logic.js"></script>
+  <script src="js/modules/cart-checkout/logic/cart-checkout.logic.js"></script>
+  <script src="js/modules/admin/logic/admin.logic.js"></script>
+  <!-- every module's UI layer -->
+  <script src="js/modules/account/ui/account.ui.js"></script>
+  <script src="js/modules/catalog/ui/catalog.ui.js"></script>
+  <script src="js/modules/inventory/ui/inventory.ui.js"></script>
+  <script src="js/modules/review/ui/review.ui.js"></script>
+  <script src="js/modules/coupon/ui/coupon.ui.js"></script>
+  <script src="js/modules/payment/ui/payment.ui.js"></script>
+  <script src="js/modules/notification/ui/notification.ui.js"></script>
+  <script src="js/modules/order/ui/order.ui.js"></script>
+  <script src="js/modules/used-books/ui/used-books.ui.js"></script>
+  <script src="js/modules/rental/ui/rental.ui.js"></script>
+  <script src="js/modules/wishlist/ui/wishlist.ui.js"></script>
+  <script src="js/modules/cart-checkout/ui/cart-checkout.ui.js"></script>
+  <script src="js/modules/admin/ui/admin.ui.js"></script>
+  <!-- composition root -->
+  <script src="js/app.js"></script>
+  <script>K.start();</script>
+</body>
+</html>

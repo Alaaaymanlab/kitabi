@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Kitabi — مراجعة الأغلفة / Covers check</title>
+<style>
+  body { font-family: Tahoma, Arial, sans-serif; margin: 20px; background: #f6f3ee; color: #222; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  #summary { font-size: 16px; margin: 8px 0 18px; padding: 10px 14px; border-radius: 8px; background: #fff; border: 1px solid #ddd; }
+  .ok { color: #1b7a3a; font-weight: bold; } .bad { color: #b3261e; font-weight: bold; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+  .card { background: #fff; border: 2px solid #ddd; border-radius: 10px; padding: 10px; text-align: center; }
+  .card.missing { border-color: #b3261e; background: #fdecea; }
+  .card.wrong { border-color: #e0a100; background: #fff8e1; }
+  .num { font-size: 13px; color: #666; direction: ltr; }
+  .img { height: 230px; display: flex; align-items: center; justify-content: center; margin: 6px 0; }
+  .img img { max-height: 230px; max-width: 100%; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .title { font-weight: bold; font-size: 14px; min-height: 36px; } .author { font-size: 13px; color: #555; }
+  .status { margin-top: 6px; font-size: 13px; }
+  label { font-size: 13px; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>مراجعة أغلفة الكتب — Covers check</h1>
+<div>قارني كل غلاف باسم الكتاب اللي تحته. لو الغلاف غلط علّمي "الغلاف غلط".</div>
+<div id="summary"></div>
+<div class="grid" id="grid"></div>
+<script src="js/shared/data/seed-books.js"></script>
+<script>
+  var books = K.SEED_CATALOG.books, authors = {};
+  K.SEED_CATALOG.authors.forEach(function (a) { authors[a.id] = a.name; });
+  var loaded = 0, missing = [], wrong = {};
+  try { wrong = JSON.parse(localStorage.getItem('kitabi.coverCheck') || '{}'); } catch (e) {}
+  var grid = document.getElementById('grid');
+  function summary() {
+    var w = Object.keys(wrong).filter(function (k) { return wrong[k]; });
+    var done = loaded + missing.length === books.length;
+    document.getElementById('summary').innerHTML =
+      'الصور اللي اتحملت: <span class="' + (loaded === books.length ? 'ok' : 'bad') + '">' + loaded + ' / ' + books.length + '</span>' +
+      (done && missing.length ? '<br><span class="bad">ناقصة في assets/covers:</span> <span dir="ltr">' + missing.join(', ') + '</span>' : '') +
+      (w.length ? '<br><span class="bad">متعلم عليها إن الغلاف غلط:</span> <span dir="ltr">' + w.sort().join(', ') + '</span>' : (done ? '<br>مفيش أغلفة متعلم عليها إنها غلط.' : ''));
+  }
+  books.forEach(function (b) {
+    var file = b.cover.split('/').pop();
+    var card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<div class="num">#' + b.id + ' — ' + file + '</div>' +
+      '<div class="img"><img alt=""></div>' +
+      '<div class="title" dir="auto"></div><div class="author" dir="auto"></div>' +
+      '<div class="status"></div>' +
+      '<label><input type="checkbox"> الغلاف غلط</label>';
+    card.querySelector('.title').textContent = b.title;
+    card.querySelector('.author').textContent = authors[b.authorId] || '';
+    var img = card.querySelector('img'), st = card.querySelector('.status'), cb = card.querySelector('input');
+    img.onload = function () { loaded++; st.innerHTML = '<span class="ok">✓ موجود</span>'; summary(); };
+    img.onerror = function () { missing.push(file); card.classList.add('missing'); st.innerHTML = '<span class="bad">✗ الصورة مش موجودة</span>'; summary(); };
+    img.src = b.cover;
+    cb.checked = !!wrong[file]; if (cb.checked) card.classList.add('wrong');
+    cb.onchange = function () {
+      wrong[file] = cb.checked; card.classList.toggle('wrong', cb.checked);
+      try { localStorage.setItem('kitabi.coverCheck', JSON.stringify(wrong)); } catch (e) {}
+      summary();
+    };
+    grid.appendChild(card);
+  });
+  summary();
+</script>
+</body>
+</html>
