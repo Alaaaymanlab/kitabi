@@ -202,3 +202,4 @@ details summary { cursor: pointer; color: var(--brand); margin: 6px 0; }
 .lang-btn { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.4); border-radius: 8px; padding: 6px 10px; cursor: pointer; font: inherit; }
 .lang-btn:hover { background: rgba(255,255,255,.25); }
 [dir=rtl] body { font-family: "Noto Sans Arabic", Tahoma, "Segoe UI", system-ui, sans-serif; }
+.demo-box { display: none !important; }
